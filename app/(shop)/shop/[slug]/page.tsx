@@ -38,7 +38,7 @@ export default async function ProductPage({ params }: Props) {
       {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replaceAll('<', '\\u003c') }} />}
       <nav aria-label="Breadcrumb" className="mb-6 text-quiet"><Link className="link" href="/shop">Shop</Link>{product.category && <> / <Link className="link" href={`/shop?category=${product.category.slug}`}>{product.category.name}</Link></>}</nav>
       <div className="grid items-start gap-10 md:grid-cols-[1.05fr_1fr] md:gap-16">
-        {product.images.length > 0 ? <Gallery images={product.images} /> : <div className="relative aspect-[4/5] max-h-[680px] w-full overflow-hidden rounded-t-full rounded-b-md bg-blush"><ProductPicture product={product} sizes="50vw" eager /></div>}
+        {product.images.length > 0 ? <Gallery images={product.images} /> : <div className="relative aspect-[4/5] max-h-[680px] w-full overflow-hidden rounded-md bg-blush"><ProductPicture product={product} sizes="50vw" eager /></div>}
         <div className="md:sticky md:top-28">
           <h1>{product.name}</h1>
           <p className="prose-text mt-5 text-lg">{product.description}</p>

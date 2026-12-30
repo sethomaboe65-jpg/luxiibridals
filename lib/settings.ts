@@ -23,6 +23,20 @@ export const settingSchemas = {
     story_image: text(300),
     story_image_alt: text(200),
   }),
+  // The moving board on the home page. Edited in Admin > Pages and policies.
+  promo: z.object({
+    items: z.array(z.object({
+      title: z.string().trim().min(1).max(60),
+      text: text(160),
+      button: text(30, 'See more'),
+      link: z.string().trim().regex(/^(\/(?![/\\])|https:\/\/)\S*$/, 'Links must start with / or https://').default('/shop'),
+    })).max(8).default([
+      { title: 'Hand fans for your big day', text: 'Lacey and ombre crystal fans for the bride to carry down the aisle.', button: 'See the fans', link: '/shop?category=bridal-fans' },
+      { title: 'Fascinators that finish the look', text: 'Statement headpieces for brides, bridesmaids and guests.', button: 'See fascinators', link: '/shop?category=fascinators' },
+      { title: 'Matching sets for bridesmaids', text: 'Headpieces in the wedding colours, made for the whole group.', button: 'See bridesmaid sets', link: '/shop?category=bridesmaids' },
+      { title: 'Made to your own idea', text: 'Send your colours, your date and pictures that inspire you.', button: 'Start a custom design', link: '/custom' },
+    ]),
+  }),
   faq: z.object({
     items: z.array(z.object({ question: z.string().trim().min(1).max(200), answer: z.string().trim().min(1).max(2000) })).max(30).default([
       { question: 'How do I order?', answer: 'Add the pieces you like to your bag and check out, or send your list to us on WhatsApp. For something made to your own idea, use the custom design form.' },
@@ -42,7 +56,7 @@ export const settingSchemas = {
 
 export type SettingKey = keyof typeof settingSchemas;
 export type Settings = { [K in SettingKey]: z.infer<(typeof settingSchemas)[K]> };
-export const publicKeys: SettingKey[] = ['contact', 'content', 'faq', 'policies', 'tax'];
+export const publicKeys: SettingKey[] = ['contact', 'content', 'promo', 'faq', 'policies', 'tax'];
 
 /** One damaged setting falls back to its starting value instead of taking the site down. */
 export function parseSettings(rows: { key: string; value: unknown }[]): Settings {

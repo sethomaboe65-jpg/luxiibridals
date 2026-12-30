@@ -12,8 +12,8 @@ export const metadata: Metadata = {
   description,
   openGraph: { siteName: 'Luxii Bridals', type: 'website', locale: 'en_GH', description },
 };
-export const viewport: Viewport = { themeColor: '#fffaf6' };
+export const viewport: Viewport = { themeColor: '#ffffff' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="en" data-scroll-behavior="smooth"><body>{children}</body></html>;
+  return <html lang="en" data-scroll-behavior="smooth"><body><noscript><style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style></noscript>{children}</body></html>;
 }

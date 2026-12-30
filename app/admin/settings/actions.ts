@@ -65,6 +65,16 @@ export async function saveFaq(_: ActionState, f: FormData) {
     return 'Questions saved.';
   });
 }
+export async function savePromo(_: ActionState, f: FormData) {
+  return adminAction(async (db) => {
+    const all = (k: string) => f.getAll(k).map((v) => String(v).trim());
+    const [title, body, button, link] = ['title', 'text', 'button', 'link'].map(all);
+    const items = title.map((t, i) => ({ title: t, text: body[i], button: button[i] || undefined, link: link[i] || undefined })).filter((x) => x.title || x.text);
+    if (items.some((x) => !x.title)) throw new Problem('Every promo needs a heading. Clear its heading and text to remove it.');
+    await save(db, 'promo', { items });
+    return items.length ? 'Promo board saved.' : 'Promo board hidden.';
+  });
+}
 export async function savePolicies(_: ActionState, f: FormData) {
   return adminAction(async (db) => {
     await save(db, 'policies', Object.fromEntries(Object.keys(policyNames).map((k) => [k, text(f, k, 20000)])));

@@ -1,0 +1,1 @@
+Put wide photos of your brides in this folder, then list them in lib/bride-photos.ts.

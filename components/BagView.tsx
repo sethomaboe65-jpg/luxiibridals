@@ -23,7 +23,7 @@ export function BagView({ products }: { products: Product[] }) {
       <ul className="border-t border-line">
         {lines.map((l) => (
           <li key={l.key} className="grid grid-cols-[84px_1fr] gap-4 border-b border-line py-5 sm:grid-cols-[104px_1fr_auto]">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-sm bg-blush [&_span]:hidden"><ProductPicture product={l.product} sizes="104px" /></div>
+            <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-blush [&_span]:hidden"><ProductPicture product={l.product} sizes="104px" /></div>
             <div>
               <h2 className="text-2xl"><Link href={`/shop/${l.product.slug}`} className="hover:text-plum">{l.product.name}</Link></h2>
               {l.variant && <p>{l.variant.name}</p>}
@@ -32,7 +32,7 @@ export function BagView({ products }: { products: Product[] }) {
               {l.problem && <p className="error mt-1">{l.problem}</p>}
             </div>
             <div className="col-start-2 flex items-center gap-4 sm:col-start-3 sm:flex-col sm:items-end">
-              <div className="flex items-center rounded-full border-[1.5px] border-[#e3c3ce] bg-white">
+              <div className="flex items-center rounded-full border-[1.5px] border-[#d9d2c5] bg-white">
                 <button type="button" className="size-11 text-xl disabled:opacity-40" aria-label={`One fewer ${l.product.name}`} disabled={l.quantity <= 1} onClick={() => setQuantity(l.key, l.quantity - 1)}>−</button>
                 <span className="min-w-7 text-center tabular-nums" aria-label={`Quantity ${l.quantity}`}>{l.quantity}</span>
                 <button type="button" className="size-11 text-xl disabled:opacity-40" aria-label={`One more ${l.product.name}`} disabled={l.quantity >= (l.available ?? 99)} onClick={() => setQuantity(l.key, l.quantity + 1)}>+</button>

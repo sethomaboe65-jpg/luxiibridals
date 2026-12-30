@@ -112,7 +112,7 @@ export function CheckoutForm({ products, zones, tax, canPayOnline, preview, what
         <ul className="mt-4 grid gap-3">
           {lines.map((l) => <li key={l.key} className="flex justify-between gap-4"><span>{l.quantity} × {l.product.name}{l.variant && <span className="block text-quiet">{l.variant.name}</span>}</span><span className="tabular-nums">{l.price === null ? 'On request' : money(l.price * l.quantity)}</span></li>)}
         </ul>
-        <dl className="mt-4 grid grid-cols-[1fr_auto] gap-y-1.5 border-t border-[#ecc3d0] pt-4 [&_dd]:text-right [&_dd]:tabular-nums">
+        <dl className="mt-4 grid grid-cols-[1fr_auto] gap-y-1.5 border-t border-[#ddd6c9] pt-4 [&_dd]:text-right [&_dd]:tabular-nums">
           <dt>Subtotal</dt><dd>{money(subtotal)}</dd>
           {taxAmount > 0 && <><dt>{tax.label || 'Tax'}</dt><dd>{money(taxAmount)}</dd></>}
           {zones.length > 0 && <><dt>Delivery</dt><dd>{zone ? money(zone.fee) : 'Choose above'}</dd></>}

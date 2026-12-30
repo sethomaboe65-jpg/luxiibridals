@@ -77,7 +77,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
           <dl className="grid grid-cols-[1fr_auto] gap-y-2 [&_dd]:text-right [&_dd]:tabular-nums">
             <dt>Progress</dt><dd>{progress[o.status]}</dd>
             <dt>Payment</dt><dd>{paid ? 'Paid' : o.payment_status === 'refunded' ? 'Refunded' : o.payment_status === 'pending' ? 'Not confirmed yet' : 'Not paid'}</dd>
-            {!o.needs_pricing && <><dt className="mt-3 border-t border-[#ecc3d0] pt-3">Subtotal</dt><dd className="mt-3 border-t border-[#ecc3d0] pt-3">{money(o.subtotal)}</dd></>}
+            {!o.needs_pricing && <><dt className="mt-3 border-t border-[#ddd6c9] pt-3">Subtotal</dt><dd className="mt-3 border-t border-[#ddd6c9] pt-3">{money(o.subtotal)}</dd></>}
             {Number(o.tax_amount) > 0 && <><dt>{o.tax_label || 'Tax'}</dt><dd>{money(o.tax_amount)}</dd></>}
             {Number(o.delivery_fee) > 0 && <><dt>Delivery</dt><dd>{money(o.delivery_fee)}</dd></>}
             <dt className="text-lg font-semibold">Total</dt><dd className="text-lg font-semibold">{o.needs_pricing ? 'To be confirmed' : money(o.total)}</dd>
