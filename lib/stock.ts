@@ -11,3 +11,5 @@ export const movementNames: Record<string, string> = {
   opening_balance: 'Opening count', stock_received: 'Stock received', manual_increase: 'Added by hand', manual_decrease: 'Removed by hand', sale: 'Sold',
   reservation: 'Held for an order', reservation_release: 'Hold ended', customer_return: 'Customer return', damaged: 'Damaged', stocktake_correction: 'Stocktake', order_restock: 'Put back after an order',
 };
+
+export const inventoryTabs: [string, string][] = [['/admin/inventory', 'Stock'], ['/admin/inventory/count', 'Count sheet'], ['/admin/inventory/history', 'History'], ['/admin/inventory/reports', 'Reports']];

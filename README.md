@@ -67,7 +67,16 @@ No Paystack key is ever sent to the browser, so no public key is needed. Custome
 
 Create a [Resend](https://resend.com) account, verify your domain, and set `RESEND_API_KEY` and `EMAIL_FROM` (for example `Luxii Bridals <orders@your-domain>`). Then choose where new order alerts go in **Admin > Settings**. Without this, no email is sent and the site never says one was.
 
-### 6. Products and photos
+### 6. AI stock summary (optional)
+
+**Admin > Inventory** always shows a written summary and what to make next. To have it written by AI, and to ask it questions:
+
+1. Create an account at [platform.claude.com](https://platform.claude.com), add a little credit, and make an API key. This is separate from a Claude chat subscription.
+2. In Vercel open **Settings > Environment Variables**, add `ANTHROPIC_API_KEY`, and redeploy. Never put the key in a file or a message.
+
+A new summary is written at most once a day by itself, when someone opens the page, and whenever **Write a new summary** is pressed. There is a limit of 40 AI answers a day for each admin. Only product names, prices, costs and stock numbers are sent. Customer details, orders and staff notes are not. The model is `claude-haiku-5-5`; set `ANTHROPIC_MODEL` to use another.
+
+### 7. Products and photos
 
 In **Admin > Products** open a draft, add your own photos, set a price or leave "Price on request" ticked, record its stock, and change its status to Published. Photos are shrunk in the browser and lose their location data before upload.
 

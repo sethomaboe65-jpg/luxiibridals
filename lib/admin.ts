@@ -30,6 +30,15 @@ export function check<T>({ data, error }: { data: T; error: unknown }): NonNulla
   if (error) throw error;
   return data as NonNullable<T>;
 }
+/** Supabase returns at most 1,000 rows a time, so long lists are read in pages. */
+export async function every<T>(page: (from: number, to: number) => PromiseLike<{ data: unknown; error: unknown }>) {
+  const out: T[] = [];
+  for (let from = 0; ; from += 1000) {
+    const rows = check(await page(from, from + 999)) as T[];
+    out.push(...rows);
+    if (rows.length < 1000) return out;
+  }
+}
 
 export const text = (f: FormData, k: string, max = 500) => String(f.get(k) ?? '').trim().slice(0, max);
 export const on = (f: FormData, k: string) => f.get(k) === 'on';

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Empty, PAGE, PageHead, pageOf, Pager, Tabs } from '@/components/admin';
 import { adminDb, check, one, type Search } from '@/lib/admin';
 import { dateTime } from '@/lib/format';
-import { movementNames } from '@/lib/stock';
+import { inventoryTabs, movementNames } from '@/lib/stock';
 
 export const metadata: Metadata = { title: 'Stock history' };
 export default async function History({ searchParams }: { searchParams: Search }) {
@@ -19,7 +19,7 @@ export default async function History({ searchParams }: { searchParams: Search }
   return (
     <>
       <PageHead title="Stock history"><a className="btn btn-ghost" href="/admin/inventory/export?report=movements">Download history (CSV)</a></PageHead>
-      <Tabs current="/admin/inventory/history" items={[['/admin/inventory', 'Stock'], ['/admin/inventory/history', 'History'], ['/admin/inventory/reports', 'Reports']]} />
+      <Tabs current="/admin/inventory/history" items={inventoryTabs} />
       <form className="mb-5 flex flex-wrap items-end gap-3">{product && <input type="hidden" name="product" value={product} />}<div className="field"><label htmlFor="type">What happened</label><select id="type" name="type" className="input" defaultValue={type}><option value="">Everything</option>{Object.entries(movementNames).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div><button className="btn btn-ghost">Filter</button>{(product || type) && <Link className="link self-center" href="/admin/inventory/history">Clear</Link>}</form>
       <p className="mb-4 text-quiet">Entries cannot be edited or deleted. To fix a mistake, record another change.</p>
       {rows.length === 0 ? <Empty>No stock changes here yet.</Empty> : <div className="table-scroll"><table className="table"><thead><tr><th>Date</th><th>Product</th><th>What happened</th><th className="num">Change</th><th className="num">Before</th><th className="num">After</th><th>Reason</th><th>By</th></tr></thead><tbody>

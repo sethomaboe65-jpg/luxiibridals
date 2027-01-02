@@ -1,19 +1,12 @@
 import type { NextRequest } from 'next/server';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { check } from '@/lib/admin';
+import { check, every } from '@/lib/admin';
 import { requireAdmin } from '@/lib/auth';
 import { toCsv } from '@/lib/format';
-import { movementNames, reorderQuantity, stockLevel, type StockRow } from '@/lib/stock';
+import { stateNames } from '@/lib/insights';
+import { loadInsights } from '@/lib/inventory';
+import { movementNames, stockLevel, type StockRow } from '@/lib/stock';
 
-/** Supabase returns at most 1,000 rows a time, so long reports are read in pages. */
-async function every<T>(page: (from: number, to: number) => PromiseLike<{ data: unknown; error: unknown }>) {
-  const out: T[] = [];
-  for (let from = 0; ; from += 1000) {
-    const rows = check(await page(from, from + 999)) as T[];
-    out.push(...rows);
-    if (rows.length < 1000) return out;
-  }
-}
 const levels = (db: SupabaseClient) => every<StockRow>((a, b) => db.from('stock_levels').select('*').eq('track_inventory', true).neq('status', 'archived').order('product_id').order('variant_id').range(a, b));
 
 const reports: Record<string, (db: SupabaseClient) => Promise<[string[], unknown[][]]>> = {
@@ -21,8 +14,8 @@ const reports: Record<string, (db: SupabaseClient) => Promise<[string[], unknown
     (await levels(db)).map((r) => [r.product_name, r.variant_name, r.sku, r.category_name, r.on_hand, r.reserved, r.available, r.low_stock_threshold, stockLevel(r)])],
   valuation: async (db) => [['Product', 'Option', 'SKU', 'On hand', 'Cost price GHS', 'Value GHS'],
     (await levels(db)).map((r) => [r.product_name, r.variant_name, r.sku, r.on_hand, r.cost_price_ghs ?? 'Not entered', r.cost_price_ghs === null ? '' : (r.on_hand * Number(r.cost_price_ghs)).toFixed(2)])],
-  replenishment: async (db) => [['Product', 'Option', 'SKU', 'Available', 'Low stock level', 'Suggested quantity'],
-    (await levels(db)).filter((r) => r.status === 'active' && stockLevel(r) !== 'In stock').map((r) => [r.product_name, r.variant_name, r.sku, r.available, r.low_stock_threshold, reorderQuantity(r)])],
+  replenishment: async (db) => [['Product', 'Option', 'SKU', 'Level', 'Available', 'Low stock level', 'Sold in 30 days', 'Days until sold out', 'Suggested quantity to make'],
+    (await loadInsights(db)).items.filter((i) => i.make > 0).map((i) => [i.product_name, i.variant_name, i.sku, stateNames[i.state], i.available, i.low_at, i.sold30, i.daysLeft ?? 'Too few sales to say', i.make])],
   'best-sellers': async (db) => [['Product', 'Option', 'SKU', 'Sold in 90 days', 'Sales GHS'],
     (check(await db.rpc('best_sellers', { p_days: 90 })) as { product_name: string; variant_name: string; sku: string; units: number; revenue_ghs: number }[]).map((r) => [r.product_name, r.variant_name, r.sku, r.units, r.revenue_ghs])],
   movements: async (db) => {
