@@ -124,4 +124,5 @@
 
 /* The photo on show at the top of the home page drifts closer, very slowly. */
 .hero-photo { transform: scale(1); transition-property: opacity, transform; transition-timing-function: ease-out; }
-.hero-photo-on { transform: scale(1.06); transition-duration: 1.6s, 9s; }
+.hero-photo-on { transform: scale(1.09); transition-duration: 1.6s, 8s; }
+.hero-photo-alt { transform: scale(1.09) translateY(-2%); }

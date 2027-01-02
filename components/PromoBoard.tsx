@@ -23,11 +23,12 @@ export function PromoBoard({ items }: { items: Settings['promo']['items'] }) {
               const photo = promoPhoto(p.link);
               return (
                 <div key={i} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${n}`} inert={step !== 0}
-                  className="col-start-1 row-start-1 relative grid min-h-80 content-center transition-transform duration-1000 ease-[cubic-bezier(.65,0,.25,1)] motion-reduce:transition-none"
+                  className="col-start-1 row-start-1 relative grid content-end sm:min-h-[420px] sm:content-center transition-transform duration-1000 ease-[cubic-bezier(.65,0,.25,1)] motion-reduce:transition-none"
                   style={{ transform: `translateX(${step * 100}%)`, visibility: Math.abs(step) > 1 ? 'hidden' : 'visible' }}>
-                  <SitePhoto src={photo.src} alt="" sizes="(min-width: 1180px) 1100px, 100vw" className="object-cover object-[50%_35%]" />
-                  <span aria-hidden="true" className="absolute inset-0 bg-linear-to-r from-ink/90 from-15% via-ink/60 to-ink/10" />
-                  <div className="relative px-6 py-10 sm:px-10 sm:py-12 lg:px-14">
+                  <div className="absolute inset-x-0 top-0 h-80 mask-[linear-gradient(to_bottom,black_60%,transparent)] sm:inset-y-0 sm:left-auto sm:h-auto sm:w-[54%] sm:mask-[linear-gradient(to_right,transparent,black_38%)]">
+                    <SitePhoto src={photo.src} alt="" sizes="(min-width: 640px) 600px, 100vw" className="object-cover" style={{ objectPosition: photo.focus ?? '50% 35%' }} />
+                  </div>
+                  <div className="relative px-6 pt-72 pb-8 sm:w-[56%] sm:px-10 sm:py-12 lg:px-14">
                     <h2>{p.title}</h2>
                     {p.text && <p className="mt-3 max-w-[40ch] text-lg text-[#efe9df]">{p.text}</p>}
                     <Link href={p.link} className="btn btn-light mt-6">{p.button}</Link>
